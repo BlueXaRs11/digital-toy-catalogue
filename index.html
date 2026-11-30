@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toy Collection Catalogue</title>
+  <meta name="description" content="Browse our latest toy collection, availability, and prices in RM." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🧸</span>
+        <div>
+          <h1 id="store-title">Toy Collection Catalogue</h1>
+          <p class="subtitle">Scan, browse &amp; check live availability</p>
+        </div>
+      </div>
+      <button id="refresh-btn" class="icon-btn" type="button" title="Refresh catalogue" aria-label="Refresh catalogue">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <div class="container controls-bar">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search toys by name, code, or keyword..."
+          aria-label="Search products"
+          autocomplete="off"
+        />
+        <button id="clear-search" class="clear-btn hidden" type="button" aria-label="Clear search">✕</button>
+      </div>
+
+      <div class="filter-row">
+        <nav id="category-pills" class="category-pills" aria-label="Product categories">
+          <button class="pill active" data-category="ALL" type="button">All Toys</button>
+        </nav>
+
+        <select id="stock-filter" class="stock-select" aria-label="Filter by availability">
+          <option value="ALL">All Status</option>
+          <option value="In Stock">In Stock Only</option>
+          <option value="Low Stock">Low Stock</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="status-bar">
+      <span id="result-count">Loading catalogue...</span>
+      <span id="last-updated" class="muted"></span>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <section id="loading-grid" class="product-grid" aria-label="Loading products">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </section>
+
+    <!-- Error State -->
+    <section id="error-state" class="empty-state hidden" role="alert">
+      <h2>Unable to load catalogue</h2>
+      <p id="error-message">Please check your internet connection and try again.</p>
+      <button id="retry-btn" class="primary-btn" type="button">Try Again</button>
+    </section>
+
+    <!-- Empty Search State -->
+    <section id="empty-state" class="empty-state hidden">
+      <h2>No matching toys found</h2>
+      <p>Try clearing your search term or switching categories.</p>
+      <button id="reset-filters-btn" class="primary-btn" type="button">Show All Toys</button>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="product-grid" class="product-grid hidden" aria-live="polite"></section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <dialog id="product-modal" class="modal">
+    <div class="modal-card">
+      <button id="close-modal" class="modal-close" type="button" aria-label="Close details">✕</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-category" class="tag"></span>
+          <span id="modal-stock" class="stock-badge"></span>
+        </div>
+        <h2 id="modal-name"></h2>
+        <p id="modal-code" class="muted"></p>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prices shown in Malaysian Ringgit (RM). Ask our staff in-store for assistance.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

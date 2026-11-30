@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store QR Code Standee</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .standee {
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+    }
+    h1 { font-size: 1.5rem; margin: 0 0 8px; color: #0f172a; }
+    p { color: #475569; margin: 0 0 20px; font-size: 0.95rem; }
+    img { width: 240px; height: 240px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; }
+    .url-box { margin-top: 16px; font-size: 0.8rem; color: #64748b; word-break: break-all; }
+    .controls { margin-top: 20px; display: flex; gap: 8px; justify-content: center; }
+    input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; width: 220px; }
+    button { padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    @media print {
+      body { background: #ffffff; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="standee">
+    <h1>Scan for Toy Catalogue</h1>
+    <p>View live prices in RM &amp; stock availability on your phone</p>
+    <img id="qr-img" src="" alt="Static QR Code to Toy Catalogue" />
+    <div id="url-label" class="url-box"></div>
+
+    <div class="controls">
+      <input id="site-url" type="url" value="https://toy-catalogue.pages.dev" placeholder="https://your-site.pages.dev" />
+      <button type="button" onclick="updateQR()">Update</button>
+      <button type="button" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <script>
+    function updateQR() {
+      const url = document.getElementById("site-url").value.trim();
+      document.getElementById("url-label").textContent = url;
+      document.getElementById("qr-img").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=400x400&ecc=M&data=${encodeURIComponent(url)}`;
+    }
+    updateQR();
+  </script>
+</body>
+</html>
